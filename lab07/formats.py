@@ -5,12 +5,15 @@ def csv_to_records(text: str) -> list[dict]:
         return []
     
     lines = text.strip().splitlines()
-    captions = lines[0].strip(",")
+    captions = [item.strip() for item in lines[0].split(",")]
     
     records = []
     
     for line in lines[1:]:
-        values = line.split(",")
+        if not line.strip():
+            continue
+        
+        values = [item.strip() for item in line.split(",")]
         record = {}
         
         for key, value in zip(captions, values):
@@ -23,7 +26,7 @@ def csv_to_records(text: str) -> list[dict]:
 
 def parse_settings(lines: list[str]) -> dict:
     settings = {}
-    current_key = ""
+    current_key = None
     
     for line in lines:
         line = line.split("#")[0].strip()
@@ -31,26 +34,38 @@ def parse_settings(lines: list[str]) -> dict:
         if not line:
             continue
         
-        if line.split()[0] == "-":
-            settings[current_key].append(line[2:])
-        else:
+        if line.startswith("- "):
+            if current_list is not None:
+                settings[current_list].append(line[2:].strip())
+                
+        elif ":" in line:
             key, value = line.split(":", 1)
             key = key.strip()
             value = value.strip()
-            current_key = key
             
-            if not value == "":
+            if value == "":
                 settings[key] = []
+                current_list = key
+                
             elif value.isdigit():
                 settings[key] = int(value)
+                current_list = None
+                
             elif value.replace(".", "", 1).replace(".", "", 1).isdigit():
                 settings[key] = float(value.replace(",", "."))
+                current_list = None
+                
             elif value.lower() in ("true", "yes"):
                 settings[key] = True
+                current_list = None
+                
             elif value.lower() in ("false", "no"):
                 settings[key] = False
+                current_list = None
+                
             else:
                 settings[key] = value
+                current_list = None
                 
     return settings
 
