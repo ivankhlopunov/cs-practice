@@ -26,3 +26,10 @@ def matrix_vector_product(matrix: list[list[float]],
     return (arr @ vec).tolist()
 
 
+def matrix_multiply(left: list[list[float]],
+                    right: list[list[float]]) -> list[list[float]]:
+    arr1 = np.asarray(left)
+    arr2 = np.asarray(right)
+    return (arr1 @ arr2).tolist()
+
+
