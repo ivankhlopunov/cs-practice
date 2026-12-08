@@ -46,3 +46,8 @@ def solve_system(matrix: list[list[float]],
     return np.round(result, 6).tolist()
 
 
+def tensor_channel_mean(tensor: list) -> list:
+    arr = np.asarray(tensor)
+    return arr.mean(axis=-1).tolist()
+
+
