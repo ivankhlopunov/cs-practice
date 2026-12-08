@@ -51,3 +51,8 @@ def tensor_channel_mean(tensor: list) -> list:
     return arr.mean(axis=-1).tolist()
 
 
+def point_distance(first: list[float],
+                   second: list[float]) -> float:
+    arr1 = np.asarray(first)
+    arr2 = np.asarray(second)
+    return round(float(np.linalg.norm(arr1 - arr2)), 6)
