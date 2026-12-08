@@ -33,3 +33,8 @@ def matrix_multiply(left: list[list[float]],
     return (arr1 @ arr2).tolist()
 
 
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    arr = np.asarray(matrix)
+    return arr.T.tolist()
+
+
