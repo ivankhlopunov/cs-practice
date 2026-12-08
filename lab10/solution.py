@@ -38,3 +38,11 @@ def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
     return arr.T.tolist()
 
 
+def solve_system(matrix: list[list[float]],
+                 vector: list[float]) -> list[float]:
+    arr = np.asarray(matrix)
+    vec = np.asarray(vector)
+    result = np.linalg.solve(arr, vec)
+    return np.round(result, 6).tolist()
+
+
