@@ -19,3 +19,10 @@ def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int,
     return arr.tolist()
 
 
+def matrix_vector_product(matrix: list[list[float]],
+                          vector: list[float]) -> list[float]:
+    arr = np.asarray(matrix)
+    vec = np.asarray(vector)
+    return (arr @ vec).tolist()
+
+
